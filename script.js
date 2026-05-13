@@ -21,13 +21,12 @@ function getComputerChoice() {
 
 
 //human choice then return there choice
-function getHumanChoice() {
-    choice = prompt("Rock, paper or Scissors?").trim().toLowerCase();
-    return choice;
+function getHumanChoice(choice) {
+     return choice.trim().toLowerCase();
 }
 
 
-function playGame(rounds) {
+function playGame(rounds, choice) {
     //Collecting scores
     let humanScore = 0;
     let computerScore = 0;
@@ -61,7 +60,7 @@ function playGame(rounds) {
     let i = 0;
 
     while(i != rounds){
-        const humanSelection = getHumanChoice();
+        const humanSelection = getHumanChoice(choice);
         // TESTING WITH CONSOLE TO SEE IF humanchoice function works 
         console.log("Human Choice " + humanSelection);
 
@@ -75,13 +74,15 @@ function playGame(rounds) {
 
     if (humanScore > computerScore){
         console.log("You WIN!");
+        document.getElementById("results").textContent = "You win!";
     }
     else if (computerScore > humanScore){
         console.log("Computer WINS");
+        document.getElementById("results").textContent = "You lose!";
     }
     else {
-        console.log("Its a tie!")
+        console.log("Its a tie!");
+        document.getElementById("results").textContent = "Its a tie!";
     }
     }
 
-playGame(5);
